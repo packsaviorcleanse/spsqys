@@ -1,0 +1,21 @@
+/** User-facing strings for the range APR estimate (shared by the modal and the pair cards). */
+export const APR_ESTIMATE_LABEL = "Est. fee APR · not a prediction";
+export const BEST_LABEL = "Best";
+export const HIGHEST_RANGE_COLUMN_LABEL = "Highest range";
+
+/** Short caveat shown in tooltips; the long form is `assumptions` in the API payload. */
+export const APR_ESTIMATE_CAVEAT =
+  "Estimate, not a prediction. Based on the last 7 complete days of pool volume and today's liquidity in each price bin. " +
+  "Assumes volume and prices behave like the recent past and counts fees only while price is inside the range; " +
+  "ignores impermanent loss and costs. Sized to the amount you enter (~$100 until you enter one); larger deposits " +
+  "dilute their own share of fees, so the rate drops. Narrower ranges collect more fees per dollar but go out of range sooner.";
+
+/** "Best": the candidate with the highest estimated fee APR; a ranking of an estimate, not a prediction. */
+export const BEST_HELP =
+  "The range with the highest estimated fee APR over the last 7 days for this pool " +
+  "(Micro, Tight, Standard or Wide; ties go to the wider range), for the amount you enter. Not a prediction. " +
+  "A higher APR usually means a narrower range and a higher risk of leaving range.";
+
+export const HIGHEST_RANGE_HELP =
+  "The candidate range (Micro, Tight, Standard or Wide) with the highest estimated fee APR for this pool, from the days of data in this estimate; " +
+  "ties go to the wider range. A higher APR usually means a higher risk of leaving range.";

@@ -1,0 +1,122 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+@import "tailwindcss";
+
+/* Bento palette: black canvas, cream / lemon / mint cards, ink type on light cards. */
+@theme {
+  --color-canvas: #0b0b0b;
+  --color-char: #151514;
+  --color-ink: #0d0d0c;
+  --color-cream: #f4f0e6;
+  --color-lemon: #f3e76b;
+  --color-mint: #84e9c5;
+  --color-lilac: #cdc6ff;
+  --color-coral: #ff9c85;
+  --color-smoke: #98948b;
+
+  /* Corner radii nest from the outside in: a box inset p inside a container of radius R gets R − p, so both corners
+     share one centre (never under 4px; pills and circles stay round). `--radius-inset` is for boxes straight inside
+     a surface; a surface whose padding is not 12px sets it to its own radius minus its padding. */
+  --radius-surface: 1.75rem; /* 28px: cards, tables, dialogs */
+  --radius-inset: 1rem;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-settle: settle 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-halo: halo 3.2s ease-in-out infinite;
+  /* Content that appears because of an element (a tooltip from its ⓘ, a search hint from its field) grows out of it:
+     `--emerge-from` is the side it comes from (negative: from above). */
+  --animate-emerge: emerge 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes settle {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  /* Breathing glow behind the Best range; `--halo` is its peak opacity. */
+  @keyframes halo {
+    0%, 100% { opacity: calc(var(--halo, 0.4) * 0.55); }
+    50% { opacity: var(--halo, 0.4); }
+  }
+  @keyframes emerge {
+    from { opacity: 0; transform: translateY(var(--emerge-from, -4px)) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* The font variables are set on <html> by the root layout; resolve them where they are used. */
+@theme inline {
+  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-data: var(--font-mono-data), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root { color-scheme: dark; }
+html { background: #0b0b0b; }
+body { margin: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+/*
+ * Continuous corners (homepage and the Buy modal): the same border-radius drawn as a superellipse, which eases into
+ * the straight edge instead of meeting it with a circular arc. Progressive enhancement: Chrome and Edge 139+ draw it;
+ * Safari and Firefox skip this block and keep the plain border-radius. Pills and circles stay round.
+ */
+@supports (corner-shape: superellipse(1.25)) {
+  :where(.continuous-corners, .continuous-corners *) { corner-shape: superellipse(1.25); }
+  :where(.continuous-corners .rounded-full) { corner-shape: round; }
+}
+
+/*
+ * Border beam: a short streak of light that travels around an element's border (the pool card's "Calculate").
+ * The conic gradient is masked down to a `--beam-width` ring; only `--beam-angle` animates. Still for reduced motion.
+ */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes beam-spin {
+  to { --beam-angle: 360deg; }
+}
+.border-beam {
+  position: relative;
+  isolation: isolate;
+}
+.border-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: var(--beam-width, 1.5px);
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 250deg,
+    color-mix(in srgb, var(--beam-color, #0d0d0c) 35%, transparent) 300deg,
+    var(--beam-color, #0d0d0c) 345deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: beam-spin 3.6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .border-beam::before { animation: none; opacity: 0; }
+}
+
+/* Mobile Portfolio sheets and notices never overlap, even when notices wrap or stack. Notices scroll in their own
+   top area; the sheet keeps the rest of the viewport, including space to scroll its actions fully into view. */
+@media (width < 40rem) {
+  html[data-portfolio-popup-open] .portfolio-tx-notices {
+    top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+    bottom: auto;
+    max-height: 25dvh;
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+  html[data-portfolio-popup-open] .portfolio-action-dialog {
+    max-height: calc(100dvh - max(2.5rem, calc(var(--portfolio-toast-height, 0px) + env(safe-area-inset-top, 0px) + 1.5rem)));
+  }
+}

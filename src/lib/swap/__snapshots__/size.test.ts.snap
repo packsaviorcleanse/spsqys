@@ -1,0 +1,102 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`measures complete offline packets and snapshots fee overhead 1`] = `
+[
+  {
+    "bytes": 1203,
+    "fits": true,
+    "flow": "open USDC upfront / ATA exists",
+    "serialized": true,
+  },
+  {
+    "bytes": 1245,
+    "fits": false,
+    "flow": "open USDC upfront / ATA missing",
+    "serialized": true,
+  },
+  {
+    "bytes": 1209,
+    "fits": true,
+    "flow": "open SOL sequential + input-token fee / ATA exists",
+    "serialized": true,
+  },
+  {
+    "bytes": 1251,
+    "fits": false,
+    "flow": "open SOL sequential + input-token fee / ATA missing",
+    "serialized": true,
+  },
+  {
+    "bytes": 1201,
+    "fits": true,
+    "flow": "open single leg + input-token fee / ATA exists",
+    "serialized": true,
+  },
+  {
+    "bytes": 1243,
+    "fits": false,
+    "flow": "open single leg + input-token fee / ATA missing",
+    "serialized": true,
+  },
+  {
+    "bytes": 1131,
+    "fits": true,
+    "flow": "open pool-token + input-token fee / ATA exists",
+    "serialized": true,
+  },
+  {
+    "bytes": 1173,
+    "fits": true,
+    "flow": "open pool-token + input-token fee / ATA missing",
+    "serialized": true,
+  },
+  {
+    "bytes": 1092,
+    "fits": true,
+    "flow": "selected SOL + input-token fee / ATA exists",
+    "serialized": true,
+  },
+  {
+    "bytes": 1134,
+    "fits": true,
+    "flow": "selected SOL + input-token fee / ATA missing",
+    "serialized": true,
+  },
+  {
+    "bytes": 1014,
+    "fits": true,
+    "flow": "selected pool-token + input-token fee / ATA exists",
+    "serialized": true,
+  },
+  {
+    "bytes": 1056,
+    "fits": true,
+    "flow": "selected pool-token + input-token fee / ATA missing",
+    "serialized": true,
+  },
+  {
+    "bytes": 1167,
+    "fits": true,
+    "flow": "compound input-token fee / ATA exists",
+    "serialized": true,
+  },
+  {
+    "bytes": 1209,
+    "fits": true,
+    "flow": "compound input-token fee / ATA missing",
+    "serialized": true,
+  },
+  {
+    "bytes": 399,
+    "fits": true,
+    "flow": "exit USDC platform fee / ATA exists",
+    "serialized": true,
+  },
+  {
+    "bytes": 541,
+    "fits": true,
+    "flow": "exit USDC platform fee / ATA missing",
+    "serialized": true,
+  },
+]
+`;

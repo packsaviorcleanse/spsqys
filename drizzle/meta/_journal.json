@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1791939344312,
+      "tag": "0000_rwa-baseline",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791943513459,
+      "tag": "0001_position-history-cache",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793333038884,
+      "tag": "0002_token-icons",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793341075058,
+      "tag": "0003_rwa-multichain",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793537480561,
+      "tag": "0004_meteora-daily-tvl",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794301967902,
+      "tag": "0005_stock-entry-prices",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794500000000,
+      "tag": "0006_base-pool-apr",
+      "breakpoints": true
+    }
+  ]
+}

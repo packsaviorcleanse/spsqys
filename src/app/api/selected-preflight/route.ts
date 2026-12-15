@@ -1,0 +1,22 @@
+// free signals: https://194-242-56-10.sslip.io/m/gh
+import "@/lib/engine-host";
+import { withSelectedDeadline } from "@/lib/selected-deadline";
+import { parseSelectedQuoteRequest } from "@sofinance/engine/api-input";
+import { selectedApiError } from "@/lib/api-response";
+import { simulateAdd } from "@/lib/dex";
+
+export async function POST(request: Request) {
+  return withSelectedDeadline(request, async (signal, budget) => {
+  try {
+    const { wallet, selection, amount, floorBps, toleranceBps } = await parseSelectedQuoteRequest(request);
+    const { summary } = await simulateAdd("raydium-clmm", { wallet, selection, amount, floorBps, toleranceBps },
+      { enforceResaleFloor: false, signal, budget });
+    signal.throwIfAborted();
+    return Response.json(summary, {
+      headers: { "Cache-Control": "no-store" },
+    });
+  } catch (error) {
+    return selectedApiError(error, "Complete simulation failed");
+  }
+  });
+}
